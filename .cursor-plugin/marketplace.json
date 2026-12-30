@@ -1,0 +1,16 @@
+{
+  "name": "mdil",
+  "owner": {
+    "name": "Tanishq Bafna"
+  },
+  "metadata": {
+    "description": "MDIL plugins"
+  },
+  "plugins": [
+    {
+      "name": "mdil",
+      "source": "./mdil-plugin",
+      "description": "MDIL: maps component-driven code (libraries, client themes, product projects) into one shared knowledge base folder, and reads it back through a read-only MCP server."
+    }
+  ]
+}

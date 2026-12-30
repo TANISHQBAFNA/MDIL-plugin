@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDIL · MDIL · Quick guide</title>
+<style>
+  :root{
+    --bg:#F6F5F2; --paper:#FFFFFF; --ink:#1E2226; --muted:#5F6670; --soft:#8A9099;
+    --line:#D6D8DC; --band:#EEEDE9; --accent:#1F6F66; --accent-soft:#E5F0EE;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#E9E8E4;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+    background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.08);border-radius:6px;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:56px 72px 80px;display:none;flex-direction:column}
+  .slide.active{display:flex}
+  .eyebrow{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+  h1{font-size:64px;font-weight:650;letter-spacing:-.02em;line-height:1.05}
+  h2{font-size:38px;font-weight:620;letter-spacing:-.01em;line-height:1.15;margin-bottom:8px}
+  .lede{font-size:20px;color:var(--muted);line-height:1.45;max-width:980px}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:0}
+  p{font-size:19px;line-height:1.5}
+  .muted{color:var(--muted)}
+  .small{font-size:15px;color:var(--muted);line-height:1.45}
+  code,.chip{font-family:var(--mono);font-size:.86em;background:var(--paper);border:1px solid var(--line);
+    border-radius:7px;padding:2px 8px;white-space:nowrap;color:var(--ink)}
+  .chip.a{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips .chip{font-size:15px;padding:6px 12px}
+  .cmd{display:block;font-family:var(--mono);font-size:14.5px;background:var(--paper);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;white-space:normal;word-break:normal;overflow-wrap:break-word;line-height:1.4}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .card h3{font-size:19px;font-weight:620;margin-bottom:10px}
+  .card p,.card li{font-size:16.5px;line-height:1.5}
+  .card.a{border-color:var(--accent);background:var(--accent-soft)}
+  ul.clean{list-style:none}
+  ul.clean li{padding-left:18px;position:relative;margin:5px 0}
+  ul.clean li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--soft)}
+  .caption{font-size:16px;color:var(--muted);text-align:center;line-height:1.45;max-width:1000px;margin:0 auto}
+  svg.dia{width:100%;height:auto;display:block;overflow:visible}
+  svg text{font-family:var(--sans)}
+  .bx{fill:#fff;stroke:#CDD0D5;stroke-width:1.5}
+  .bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+  .band{fill:var(--band);stroke:none}
+  .banda{fill:#EDF4F2;stroke:#B9D6D1;stroke-width:1.2}
+  .t{font-size:18px;font-weight:620;fill:var(--ink)}
+  .tm{font-family:var(--mono)!important;font-size:16px;font-weight:600;fill:var(--ink)}
+  .ta{fill:var(--accent)}
+  .s{font-size:14.5px;fill:var(--muted)}
+  .lbl{font-size:13.5px;fill:var(--muted)}
+  .bandl{font-size:14px;font-weight:600;fill:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .ln{stroke:#8A9099;stroke-width:1.8;fill:none;marker-end:url(#ar)}
+  .lna{stroke:var(--accent);stroke-width:2;fill:none;marker-end:url(#ara)}
+  /* footer */
+  .foot{position:absolute;left:72px;right:40px;bottom:22px;height:40px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+  .brand{font-size:13px;color:var(--soft);letter-spacing:.04em}
+  .nav{display:flex;align-items:center;gap:12px}
+  .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .nav button:hover{border-color:var(--accent);color:var(--accent)}
+  .nav button:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--ink)}
+  #counter{font-size:14px;color:var(--muted);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+  /* specific */
+  .title-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .rule{width:64px;height:4px;background:var(--accent);border-radius:2px}
+  .entry{font-size:15px;line-height:1.5}
+  .entry .h{font-family:var(--mono);font-size:19px;font-weight:650;margin-bottom:6px}
+  .entry .src{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:12px}
+  .entry .sec{font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
+  .ptable{width:100%;border-collapse:collapse;font-size:14.5px}
+  .ptable td{padding:6px 8px;border-top:1px solid #ECEDEF;vertical-align:top}
+  .ptable td:first-child{font-family:var(--mono);width:70px;color:var(--ink)}
+  .asktable{width:100%;border-collapse:collapse;font-size:17px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .asktable th{text-align:left;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600;padding:12px 20px;border-bottom:1px solid var(--line)}
+  .asktable td{padding:11px 20px;border-top:1px solid #EEEFF1}
+  .asktable td:first-child{width:56%}
+  .steps{display:flex;align-items:stretch;gap:0}
+  .step{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;gap:10px}
+  .step .n{font-size:13px;font-weight:650;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+  .step h3{font-size:18px;font-weight:620}
+  .step .cmd{font-size:13.5px}
+  .arrow{width:44px;flex:none;display:flex;align-items:center;justify-content:center}
+  .limits{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+  .limit{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .limit b{font-size:17px;display:block;margin-bottom:3px;font-weight:620}
+  .limit span{font-size:15.5px;color:var(--muted);line-height:1.45}
+  .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px}
+</style>
+<style>
+  .lines{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+  .lines p{font-size:21px;line-height:1.45;color:var(--muted);max-width:1040px}
+  .speech{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:18px 22px;font-size:19px;line-height:1.4}
+  .who{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;margin-bottom:8px}
+  .cmdrow{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 20px}
+  .cmdrow .chip{font-size:16px;padding:6px 12px;justify-self:start}
+  .cmdrow span.d{font-size:18px;color:var(--ink)}
+  .fix{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 22px;font-size:18px;line-height:1.4}
+  .fix .if{color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A9099"/></marker>
+    <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F6F66"/></marker>
+  </defs>
+</svg>
+
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide" data-title="MDIL">
+  <div class="title-wrap">
+    <div class="eyebrow">A quick guide · 0.2.5 · Dec 2026</div>
+    <h1>MDIL <small>MDIL</small></h1>
+    <div class="rule"></div>
+    <p style="font-size:30px;line-height:1.35;max-width:900px">Helps your AI know the real components,<br>so it stops guessing.</p>
+    <p class="muted" style="font-size:18px">Works in Claude Code and Cursor · Made by Tanishq Bafna · Public plugin</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="What it does for you">
+  <div class="eyebrow">What it does for you</div>
+  <h2>Your AI works from the real components</h2>
+  <div class="lines"><p>Without MDIL, your AI has to guess what a button or field looks like.</p><p>With it, the AI checks the real libraries and how Trade and Bank C use them.</p></div>
+  <div class="body">
+    <svg class="dia" viewBox="0 0 1150 250">
+      <rect x="20" y="20" width="500" height="210" rx="18" class="bx"/>
+      <text x="270" y="62" text-anchor="middle" class="bandl">Without MDIL</text>
+      <rect x="70" y="90" width="160" height="70" rx="14" class="band"/><text x="150" y="132" text-anchor="middle" class="t">Your question</text>
+      <path d="M230,125 L306,125" class="ln"/>
+      <rect x="310" y="90" width="160" height="70" rx="14" class="band"/><text x="390" y="132" text-anchor="middle" class="t">AI guesses</text>
+      <text x="270" y="200" text-anchor="middle" class="s">Made-up buttons, wrong settings</text>
+      <rect x="630" y="20" width="500" height="210" rx="18" class="bxa"/>
+      <text x="880" y="62" text-anchor="middle" class="bandl" style="fill:#1F6F66">With MDIL</text>
+      <rect x="680" y="90" width="160" height="70" rx="14" class="bx"/><text x="760" y="132" text-anchor="middle" class="t">Your question</text>
+      <path d="M840,125 L916,125" class="lna"/>
+      <rect x="920" y="90" width="160" height="70" rx="14" class="bx"/><text x="1000" y="122" text-anchor="middle" class="t">AI checks</text><text x="1000" y="144" text-anchor="middle" class="s">the real library</text>
+      <text x="880" y="200" text-anchor="middle" class="s">Real components, real settings</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="How it works">
+  <div class="eyebrow">How it works</div>
+  <h2>Like a library catalogue</h2>
+  <div class="lines"><p>MDIL reads the component code and writes a catalogue: one page per component.</p><p>Your AI looks things up in that catalogue. MDIL never changes the code.</p></div>
+  <div class="body">
+    <svg class="dia" viewBox="0 0 1150 250">
+      <rect x="0" y="80" width="210" height="90" rx="14" class="bx"/><text x="105" y="118" text-anchor="middle" class="t">Library code</text><text x="105" y="142" text-anchor="middle" class="s">the books on the shelf</text>
+      <path d="M210,125 L286,125" class="ln"/><text x="248" y="112" text-anchor="middle" class="lbl">reads</text>
+      <rect x="290" y="80" width="230" height="90" rx="45" class="bx"/><text x="405" y="118" text-anchor="middle" class="t">MDIL</text><text x="405" y="142" text-anchor="middle" class="s">the librarian</text>
+      <path d="M520,125 L596,125" class="lna"/><text x="558" y="112" text-anchor="middle" class="lbl">writes</text>
+      <rect x="600" y="70" width="250" height="110" rx="16" class="bxa"/><text x="725" y="108" text-anchor="middle" class="t ta">~/MDIL-knowledge</text><text x="725" y="134" text-anchor="middle" class="s">the catalogue</text>
+      <path d="M850,105 L936,60" class="lna"/><path d="M850,145 L936,190" class="lna"/><text x="880" y="130" text-anchor="middle" class="lbl">read</text>
+      <rect x="940" y="25" width="200" height="66" rx="14" class="bx"/><text x="1040" y="64" text-anchor="middle" class="t">Claude Code</text>
+      <rect x="940" y="160" width="200" height="66" rx="14" class="bx"/><text x="1040" y="199" text-anchor="middle" class="t">Cursor</text>
+    </svg>
+    <p class="caption">The tool lives in ~/MDIL-plugin. The catalogue lives in ~/MDIL-knowledge: design-systems/, implementations/, layers/, overview/. Updating the tool never wipes what it learned.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Libraries first, products on top">
+  <div class="eyebrow">How it's organised</div>
+  <h2>Libraries first, products and clients on top</h2>
+  <div class="lines"><p>Each component gets one page. Product screens point back to the components they use.</p><p>So it can say where each one is used, like core-button: 74 coded uses on 11 screens.</p></div>
+  <div class="body">
+    <svg class="dia" viewBox="0 0 1150 300">
+      <rect x="10" y="8" width="1130" height="104" rx="16" class="band"/>
+      <text x="34" y="38" class="bandl">Products · Trade, Sme Banking · clients Bank A, Bank B, Bank C</text>
+      <rect x="270" y="38" width="220" height="56" rx="12" class="bx"/><text x="380" y="72" text-anchor="middle" class="t">Screens</text>
+      <rect x="540" y="38" width="220" height="56" rx="12" class="bx"/><text x="650" y="72" text-anchor="middle" class="t">Patterns</text>
+      <rect x="810" y="38" width="220" height="56" rx="12" class="bx"/><text x="920" y="72" text-anchor="middle" class="t">Recipes</text>
+      <rect x="10" y="188" width="1130" height="104" rx="16" class="banda"/>
+      <text x="34" y="218" class="bandl">Core libraries · core-ds, product-library</text>
+      <path d="M380,94 L556,224" class="lna"/><path d="M650,94 L650,224" class="lna"/><path d="M920,94 L744,224" class="lna"/>
+      <text x="880" y="148" class="lbl">"I use this component"</text>
+      <rect x="400" y="228" width="500" height="50" rx="12" class="bxa"/><text x="650" y="259" text-anchor="middle" class="t">One page per component</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="A real task: a new Trade form">
+  <div class="eyebrow">A real task</div>
+  <h2>Build a form page: Trade first, then core</h2>
+  <div class="lines"><p>You bring the fields from Confluence. MDIL doesn't read Confluence.</p><p>MDIL supplies the facts. The AI builds the page; MDIL never picks.</p></div>
+  <div class="body">
+    <svg class="dia" viewBox="0 0 1150 340">
+      <rect x="0" y="110" width="230" height="120" rx="18" class="bx"/>
+      <text x="115" y="146" text-anchor="middle" class="lbl" style="letter-spacing:.08em">YOU ASK</text>
+      <text x="115" y="174" text-anchor="middle" class="t" style="font-size:16.5px">"Create a Trade form page</text>
+      <text x="115" y="198" text-anchor="middle" class="t" style="font-size:16.5px">from these Confluence</text>
+      <text x="115" y="220" text-anchor="middle" class="t" style="font-size:16.5px">data fields."</text>
+      <path d="M230,170 L276,170" class="ln"/>
+      <polygon points="280,170 385,95 490,170 385,245" class="bx"/>
+      <text x="385" y="165" text-anchor="middle" class="t" style="font-size:16px">Trade has a</text>
+      <text x="385" y="187" text-anchor="middle" class="t" style="font-size:16px">similar form?</text>
+      <path d="M385,95 L385,68 L566,68" class="lna"/><text x="398" y="58" class="lbl">yes</text>
+      <path d="M385,245 L385,272 L566,272" class="ln"/><text x="398" y="294" class="lbl">no</text>
+      <rect x="570" y="8" width="340" height="120" rx="16" class="bxa"/>
+      <text x="590" y="38" class="t ta" style="font-size:17px">Reuse its design</text>
+      <text x="590" y="64" class="s">How fields are grouped, which components,</text>
+      <text x="590" y="84" class="s">labels and buttons it uses.</text>
+      <text x="590" y="110" class="lbl">For example, the Import LC form in Trade</text>
+      <rect x="570" y="212" width="340" height="120" rx="16" class="bx"/>
+      <text x="590" y="242" class="t" style="font-size:17px">Start from core components</text>
+      <text x="590" y="268" class="s">Input fields, dropdowns, date fields,</text>
+      <text x="590" y="288" class="s">text areas, checkboxes, buttons.</text>
+      <text x="590" y="314" class="lbl">Each with its options and usage rules</text>
+      <path d="M910,68 L1050,68 L1050,126" class="lna"/>
+      <path d="M910,272 L1050,272 L1050,214" class="ln"/>
+      <rect x="960" y="130" width="180" height="80" rx="16" class="bx"/>
+      <text x="1050" y="165" text-anchor="middle" class="t">The AI builds</text><text x="1050" y="189" text-anchor="middle" class="t">the page</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="One component, two clients">
+  <div class="eyebrow">Versions, as a story</div>
+  <h2>Each client can stay on its own version</h2>
+  <div class="lines"><p>Say Bank A is locked to an older core, and Bank B to a newer one.</p><p>Design a screen for Bank A and the AI uses the older button. No client named? MDIL shows both. A client read does not see another client's layer.</p></div>
+  <div class="body" style="gap:0">
+    <div style="display:flex;justify-content:center"><span class="chip a" style="font-size:16px;padding:8px 16px;font-family:var(--sans)">"Add the buttons to this screen"</span></div>
+    <svg class="dia" viewBox="0 0 1136 60" style="margin:4px 0 6px">
+      <path d="M568,4 L292,56" class="ln"/><path d="M568,4 L844,56" class="ln"/>
+      <text x="400" y="22" text-anchor="middle" class="lbl">for Bank A</text><text x="736" y="22" text-anchor="middle" class="lbl">for Bank B</text>
+    </svg>
+    <div class="grid2">
+      <div class="card"><h3>Bank A · older button</h3><ul class="clean"><li>Starts as a primary button</li><li>Has an icon option on the right</li></ul></div>
+      <div class="card"><h3>Bank B · newer button</h3><ul class="clean"><li>Starts as a secondary button</li><li>Adds a link style, drops the right icon</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Getting started">
+  <div class="eyebrow">Getting started</div>
+  <h2>Set it up once, in three steps</h2>
+  <div class="lines"><p>Connect one folder at a time, library first. Don't connect the whole design-system-code folder in one go.</p></div>
+  <div class="body">
+    <div class="steps">
+      <div class="step"><div class="n">Step 1</div><h3>Install the plugin</h3><p class="muted" style="font-size:16px">In Claude Code or Cursor. The written guide is mdil-plugin/MDIL-GUIDE.md.</p></div>
+      <div class="arrow"><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg></div>
+      <div class="step"><div class="n">Step 2</div><h3>Connect your folders</h3><span class="chip" style="align-self:flex-start">/mdil-map</span><p class="muted" style="font-size:16px">Library, then tokens, then each product. Name the client with --client when it is a client delivery.</p></div>
+      <div class="arrow"><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg></div>
+      <div class="step" style="border-color:var(--accent);background:var(--accent-soft)"><div class="n">Step 3</div><h3>Check it worked</h3><span class="chip" style="align-self:flex-start">/mdil-status</span><p class="muted" style="font-size:16px">Shows what's connected and whether it's up to date.</p></div>
+    </div>
+    <p class="caption">It may ask you a question or two, like which product or client a folder is for. On another Mac, home-folder paths in the registry stay as ~/….</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="The commands you type">
+  <div class="eyebrow">Commands</div>
+  <h2>Five commands. Everything else, just ask.</h2>
+  <div class="lines"><p>Day to day, you just ask Claude or Cursor. These are for setup and upkeep.</p></div>
+  <div class="body" style="gap:10px">
+    <div class="cmdrow"><span class="chip">/mdil-map</span><span class="d">Connect a folder: a library, its tokens, or a product</span></div>
+    <div class="cmdrow"><span class="chip">/mdil-status</span><span class="d">See what's connected and if it's up to date</span></div>
+    <div class="cmdrow"><span class="chip">/mdil-refresh</span><span class="d">Update the knowledge after the code changes</span></div>
+    <div class="cmdrow"><span class="chip">/mdil-pin</span><span class="d">Lock a client, product or project to a library version</span></div>
+    <div class="cmdrow"><span class="chip">/mdil-unmap</span><span class="d">Disconnect a project. Its code isn't touched.</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Keeping it up to date">
+  <div class="eyebrow">Keeping it fresh</div>
+  <h2>When the code changes, update the knowledge</h2>
+  <div class="lines"><p>MDIL doesn't watch for changes. It checks when you ask.</p><p>If an answer ends with "Out of date", that's your cue.</p></div>
+  <div class="body">
+    <svg class="dia" viewBox="0 0 1150 250">
+      <rect x="0" y="90" width="190" height="70" rx="14" class="bx"/><text x="95" y="131" text-anchor="middle" class="t">Code changed</text>
+      <path d="M190,125 L266,125" class="ln"/>
+      <rect x="270" y="85" width="230" height="80" rx="14" class="bx"/><text x="385" y="120" text-anchor="middle" class="t">Check</text><text x="385" y="144" text-anchor="middle" class="s">/mdil-status</text>
+      <path d="M500,105 L586,50" class="ln"/><text x="532" y="70" text-anchor="end" class="lbl">up to date</text>
+      <path d="M500,145 L586,200" class="lna"/><text x="532" y="196" text-anchor="end" class="lbl">out of date</text>
+      <rect x="590" y="15" width="250" height="70" rx="14" class="bx"/><text x="715" y="56" text-anchor="middle" class="t">Nothing to do</text>
+      <rect x="590" y="165" width="250" height="70" rx="14" class="bxa"/><text x="715" y="196" text-anchor="middle" class="t ta">Update the knowledge</text><text x="715" y="218" text-anchor="middle" class="s">/mdil-refresh</text>
+      <path d="M840,200 L906,200" class="lna"/>
+      <rect x="910" y="165" width="230" height="70" rx="14" class="bx"/><text x="1025" y="196" text-anchor="middle" class="t">All current again</text><text x="1025" y="218" text-anchor="middle" class="s">only changed parts redone</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="If something looks off">
+  <div class="eyebrow">If something looks off</div>
+  <h2>If this happens, do this</h2>
+  <div class="body" style="gap:12px">
+    <div class="fix"><span class="if">Claude or Cursor doesn't seem to know MDIL</span><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg><span>Restart Claude Code, or reload Cursor. Then run <code>/mdil-status</code>.</span></div>
+    <div class="fix"><span class="if">An answer ends with "Out of date"</span><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg><span>Run <code>/mdil-refresh</code>.</span></div>
+    <div class="fix"><span class="if">It lists two versions instead of answering</span><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg><span>Say which client you mean, like "as Bank A".</span></div>
+    <div class="fix"><span class="if">Connecting a folder says "NOT MAPPED"</span><svg width="34" height="20" viewBox="0 0 34 20"><path d="M2,10 L30,10" class="ln"/></svg><span>The folder mixes a library and a product. Connect them one at a time, library first.</span></div>
+  </div>
+</section>
+
+<div class="foot">
+  <div class="brand">MDIL 0.2.5 · Quick guide · Dec 2026</div>
+  <div class="nav">
+    <button id="prev" aria-label="Previous slide">&#8592;</button>
+    <span id="counter">1 / 10</span>
+    <button id="next" aria-label="Next slide">&#8594;</button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stage=document.getElementById('stage');
+  var i=0;
+  function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720)*0.98;
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===i);});
+    document.getElementById('counter').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('prev').disabled=(i===0);
+    document.getElementById('next').disabled=(i===slides.length-1);
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+  });
+  window.addEventListener('resize',fit);
+  window.goTo=show;
+  fit();
+  var h=parseInt((location.hash||'').slice(1),10);
+  show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

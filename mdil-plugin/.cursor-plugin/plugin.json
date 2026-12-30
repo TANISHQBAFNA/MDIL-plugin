@@ -1,0 +1,20 @@
+{
+  "name": "mdil",
+  "displayName": "MDIL",
+  "version": "0.2.5",
+  "description": "MDIL: maps component-driven code (libraries, client themes, product projects) into one shared knowledge base folder, and reads it back through a read-only MCP server.",
+  "author": {
+    "name": "Tanishq Bafna"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "components",
+    "design-system",
+    "knowledge-base",
+    "core-ds",
+    "react"
+  ],
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
